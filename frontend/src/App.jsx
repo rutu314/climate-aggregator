@@ -5,12 +5,12 @@ import "./App.css";
 function App() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
-  const [loading, setLoading] = useState(false);
+ 
 
   const getWeather = async () => {
     if (!city) return;
 
-    setLoading(true);
+
     setWeather(null);
 
     try {
@@ -22,7 +22,7 @@ function App() {
       alert("Backend not running!");
     }
 
-    setLoading(false);
+    
   };
 
   return (
@@ -39,9 +39,7 @@ function App() {
         <button onClick={getWeather}>Search</button>
       </div>
 
-      {/* Loader */}
-      {loading && <div className="loader"></div>}
-
+     
       {/* Weather Card */}
       {weather && <WeatherCard data={weather} />}
     </div>
